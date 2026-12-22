@@ -100,13 +100,33 @@ h3.tophead{margin:14px 0 8px}
  .stripitem{flex-basis:130px}
 }
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+#mapa-wrap{margin:8px 0 18px}
+.mchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.mchips button{font:inherit;font-size:.85rem;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+.mchips button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.mchips button.jp{border-color:#c2185b}
+#trip-map{height:440px;border-radius:14px;border:1px solid var(--line);z-index:0;background:#dfe6ea}
+@media (max-width:640px){#trip-map{height:340px}.mchips button{font-size:.8rem;padding:5px 9px}}
+.mlegend{display:flex;flex-wrap:wrap;gap:12px;font-size:.82rem;color:var(--muted);margin:8px 0}
+.mlegend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.minfo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+.minfo h4{margin:0 0 6px;font-size:1rem}
+.minfo ul{list-style:none;margin:0 0 10px;padding:0}.minfo li{margin:3px 0}
+.minfo .go{display:inline-block;padding:6px 12px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-size:.88rem}
+.fl-label{background:#fff;border:2px solid;border-radius:999px;padding:1px 7px;font:600 12px/1.4 system-ui,sans-serif;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.25);transform:translate(-50%,-50%);display:inline-block}
+.hub-ic{background:#1d1d1f;color:#fff;border-radius:6px;padding:2px 6px;font:700 11px/1.3 system-ui,sans-serif;white-space:nowrap;transform:translate(-50%,-50%);display:inline-block;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.leaflet-div-icon{background:none;border:none}
+.dest-tt{font:600 12px system-ui,sans-serif}
+</style>
 </head>
 <body>
 <main>
 <header>
 <h1>60. urodziny Artura: wspólny wyjazd w marcu lub maju 2027</h1>
 <p class="meta">Marzec lub maj 2027 · Seattle (SEA), Newark (EWR) i Stalowa Wola</p>
-<nav class="toc"><a href="#rekomendacja">Moja rekomendacja</a><a href="#marzec-porownanie">Marzec – porównanie</a><a href="#maj-porownanie">Maj – porównanie</a><a href="#japonia-ceny">Japonia – ceny</a><a href="#lotniska">Z Stalowej Woli na lotnisko</a><a href="#pilka">Piłka nożna</a><a href="#koncerty">Koncerty</a><a href="#marzec-cele">Marzec – cele</a><a href="#maj-cele">Maj – cele</a><a href="#zrodla">Źródła</a></nav>
+<nav class="toc"><a href="#rekomendacja">Moja rekomendacja</a><a href="#mapa">Mapa</a><a href="#marzec-porownanie">Marzec – porównanie</a><a href="#maj-porownanie">Maj – porównanie</a><a href="#japonia-ceny">Japonia – ceny</a><a href="#lotniska">Z Stalowej Woli na lotnisko</a><a href="#pilka">Piłka nożna</a><a href="#koncerty">Koncerty</a><a href="#marzec-cele">Marzec – cele</a><a href="#maj-cele">Maj – cele</a><a href="#zrodla">Źródła</a></nav>
 </header>
 
 <div class="callout"><div class="lead">Terminy i kalendarz (2027)</div><p><strong>Nie pasuje:</strong> Wielkanoc 28–29 marca oraz 17 kwietnia – 2 maja 2027.</p><p><strong>Wolne w szkołach LWSD (Magda):</strong> 12 marca (pt, LEAP Day), 12–16 kwietnia (Spring Break), 28 maja (pt, LEAP Day), 31 maja (pn, Memorial Day – długi weekend 28–31 maja).</p><p><strong>Co z tego wynika:</strong> marzec – wyjazd zakończony przed ok. 24–25 marca (np. długi weekend od 12 marca); maj – od 3 maja, np. długi weekend 28–31 maja. Japonia: w marcu przed ok. 18 marca taniej, potem sezon wiśni; w maju dopiero od 6 maja, żeby ominąć Golden Week (29 IV – 5 V).</p></div>
@@ -118,6 +138,75 @@ h3.tophead{margin:14px 0 8px}
 <h2 id="rekomendacja">Moja rekomendacja</h2>
 <p>Marzec: Chicago i Miami (mecz Fire z Messim 20 III, New Order w Miami 21 III), a dla czystej plaży Cancún. Maj: Madera (od 15 maja bezpośredni lot United z Newarku) albo Majorka, jeśli ważniejszy jest łatwy lot z Polski. Nashville 8 maja to dobry dodatek dla braci, ale nie dla całej rodziny.</p><div class="strip" aria-label="Zdjęcia kierunków"><a class="stripitem" href="#maj-japonia-tokio-kioto-osaka"><img src="images/jp-hero.jpg" alt="Japonia" width="1280" height="721" loading="lazy" decoding="async"><span>Japonia</span></a><a class="stripitem" href="#maj-majorka"><img src="images/mlk-hero.jpg" alt="Majorka" width="1200" height="800" loading="lazy" decoding="async"><span>Majorka</span></a><a class="stripitem" href="#maj-algarve-lub-andaluzja-malaga-sewilla"><img src="images/and-hero.jpg" alt="Andaluzja" width="1200" height="728" loading="lazy" decoding="async"><span>Andaluzja</span></a><a class="stripitem" href="#marzec-maroko-marrakesz-lub-agadir"><img src="images/ma-hero.jpg" alt="Maroko" width="1200" height="800" loading="lazy" decoding="async"><span>Maroko</span></a><a class="stripitem" href="#marzec-madera-funchal"><img src="images/mad-hero.jpg" alt="Madera" width="1200" height="800" loading="lazy" decoding="async"><span>Madera</span></a><a class="stripitem" href="#marzec-wyspy-kanaryjskie-gran-canaria-lanzarote-fuerteventura"><img src="images/kan-hero.jpg" alt="Wyspy Kanaryjskie" width="1200" height="633" loading="lazy" decoding="async"><span>Wyspy Kanaryjskie</span></a><a class="stripitem" href="#marzec-poludniowa-floryda-i-miami-z-meczem-w-chicago"><img src="images/mia-hero.jpg" alt="Miami" width="1200" height="676" loading="lazy" decoding="async"><span>Miami</span></a><a class="stripitem" href="#marzec-punta-cana-dominikana"><img src="images/pc-hero.jpg" alt="Punta Cana" width="1200" height="674" loading="lazy" decoding="async"><span>Punta Cana</span></a><a class="stripitem" href="#marzec-cancun-i-riviera-maya-meksyk"><img src="images/cancun-hero.jpg" alt="Cancún" width="1200" height="800" loading="lazy" decoding="async"><span>Cancún</span></a><a class="stripitem" href="#maj-nashville-z-meczem-chicago-fire"><img src="images/nash-hero.jpg" alt="Nashville" width="1200" height="751" loading="lazy" decoding="async"><span>Nashville</span></a></div>
 
+<h2 id="mapa">Mapa celów i czasów przelotu</h2>
+<div id="mapa-wrap">
+<p class="note">Wybierz cel (albo kliknij pinezkę), aby zobaczyć trasy z Seattle, Newarku i Polski z orientacyjnym czasem lotu. Czasy jak w tabelach niżej; * = lot sezonowy, czarter lub z przesiadką do potwierdzenia.</p>
+<div class="mchips" id="mchips"></div>
+<div id="trip-map" role="img" aria-label="Mapa celów podróży i tras lotów"></div>
+<div class="mlegend"><span><i style="background:#2563eb"></i>Seattle (Krystian i Magda)</span><span><i style="background:#ea580c"></i>Newark (Artur i Andrzej)</span><span><i style="background:#dc2626"></i>Polska (siostra; Stalowa Wola / KRK / WAW)</span><span><i style="background:#c2185b;border-radius:50%"></i>Japonia – duże zainteresowanie</span></div>
+<div class="minfo" id="minfo" aria-live="polite"></div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+(function(){
+if(!window.L){document.getElementById('trip-map').innerHTML='<p style="padding:14px">Mapa nie mogła się załadować.</p>';return;}
+var HUBS={SEA:{n:'Seattle (SEA)',w:'Krystian i Magda',c:'#2563eb',ll:[47.45,-122.31]},EWR:{n:'Newark (EWR)',w:'Artur i Andrzej',c:'#ea580c',ll:[40.69,-74.17]},PL:{n:'Polska (Stalowa Wola / KRK / WAW)',w:'siostra',c:'#dc2626',ll:[50.58,22.05],short:'PL'}};
+var D=[
+{k:'jp',n:'Japonia (Tokio/Kioto)',ll:[35.68,139.69],t:['SEA 10,5 h','EWR 14 h','WAW 11–13 h (LOT)'],s:'Marzec i maj (od 6 V)',id:'marzec-japonia-tokio-kioto-osaka',hot:1},
+{k:'mlk',n:'Majorka',ll:[39.57,2.65],t:['SEA 16 h','EWR 11 h','KRK 3 h*'],s:'Maj',id:'maj-majorka'},
+{k:'alg',n:'Algarve / Andaluzja',ll:[37.02,-7.93],t:['SEA 15 h','EWR 8 h','PL ok. 3,5–4 h*'],s:'Maj',id:'maj-algarve-lub-andaluzja-malaga-sewilla'},
+{k:'ma',n:'Marrakesz (Maroko)',ll:[31.63,-7.98],t:['SEA 18 h','EWR 7,5 h','KRK 4,5 h'],s:'Marzec i maj',id:'marzec-maroko-marrakesz-lub-agadir'},
+{k:'mad',n:'Madera',ll:[32.65,-16.91],t:['SEA 16–19 h','EWR 7 h (od 15 V) / 10+ h','WAW 5 h*'],s:'Marzec i maj',id:'marzec-madera-funchal'},
+{k:'kan',n:'Wyspy Kanaryjskie',ll:[28.12,-15.43],t:['SEA 18 h','EWR 12 h','KRK 5,5 h'],s:'Marzec',id:'marzec-wyspy-kanaryjskie-gran-canaria-lanzarote-fuerteventura'},
+{k:'mia',n:'Chicago + Miami',ll:[25.76,-80.19],t:['SEA 5,5 h','EWR 3 h','WAW ok. 10 h*'],s:'Marzec (mecz w Chicago 20 III)',id:'marzec-poludniowa-floryda-i-miami-z-meczem-w-chicago'},
+{k:'pc',n:'Punta Cana',ll:[18.58,-68.40],t:['SEA 11 h','EWR 4 h','KTW czarter ok. 10 h*'],s:'Marzec',id:'marzec-punta-cana-dominikana'},
+{k:'cun',n:'Cancún',ll:[21.16,-86.85],t:['SEA 6 h*','EWR 4 h','WAW czarter ok. 11 h*'],s:'Marzec',id:'marzec-cancun-i-riviera-maya-meksyk'},
+{k:'nash',n:'Nashville',ll:[36.16,-86.78],t:['SEA 5 h','EWR 2,5 h','PL 13–15 h*'],s:'Maj (mecz Fire 8 V)',id:'maj-nashville-z-meczem-chicago-fire'}];
+var map=L.map('trip-map',{worldCopyJump:false,minZoom:1,maxBounds:[[-75,-300],[85,220]],zoomSnap:0.25,scrollWheelZoom:false});
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap',maxZoom:10}).addTo(map);
+map.on('focus',function(){map.scrollWheelZoom.enable();});
+var R=Math.PI/180;
+function gc(a,b,n){ // great-circle points, longitudes unwrapped continuously from a
+ var p1=a[0]*R,l1=a[1]*R,p2=b[0]*R,l2=b[1]*R;
+ var d=2*Math.asin(Math.sqrt(Math.pow(Math.sin((p2-p1)/2),2)+Math.cos(p1)*Math.cos(p2)*Math.pow(Math.sin((l2-l1)/2),2)));
+ var out=[],prev=null;
+ for(var i=0;i<=n;i++){var f=i/n,A=Math.sin((1-f)*d)/Math.sin(d),B=Math.sin(f*d)/Math.sin(d);
+  var x=A*Math.cos(p1)*Math.cos(l1)+B*Math.cos(p2)*Math.cos(l2),y=A*Math.cos(p1)*Math.sin(l1)+B*Math.cos(p2)*Math.sin(l2),z=A*Math.sin(p1)+B*Math.sin(p2);
+  var lat=Math.atan2(z,Math.sqrt(x*x+y*y))/R,lon=Math.atan2(y,x)/R;
+  if(prev!==null){while(lon-prev>180)lon-=360;while(lon-prev<-180)lon+=360;}
+  out.push([lat,lon]);prev=lon;}
+ var off=a[1]-out[0][1];return out.map(function(p){return [p[0],p[1]+off];});
+}
+var layer=L.layerGroup().addTo(map),pins=L.layerGroup().addTo(map);
+function hubIcon(h,label){return L.divIcon({className:'',html:'<span class="hub-ic" style="background:'+h.c+'">'+label+'</span>',iconSize:null});}
+Object.keys(HUBS).forEach(function(k){var h=HUBS[k];L.marker(h.ll,{icon:hubIcon(h,k==='PL'?'Polska':k),zIndexOffset:1000}).bindTooltip(h.n+' – '+h.w).addTo(map);});
+function pin(d,lon){var m=L.circleMarker([d.ll[0],lon],{radius:d.hot?9:7,color:'#fff',weight:2,fillColor:d.hot?'#c2185b':'#0b5cad',fillOpacity:1});
+ m.bindTooltip(d.n+(d.hot?' – duże zainteresowanie':''),{className:'dest-tt'});m.on('click',function(){select(d.k);});return m;}
+D.forEach(function(d){pin(d,d.ll[1]).addTo(pins);if(d.ll[1]>100)pin(d,d.ll[1]-360).addTo(pins);});
+var chips=document.getElementById('mchips'),info=document.getElementById('minfo');
+function mk(k,label,cls){var b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.k=k;if(cls)b.className=cls;b.onclick=function(){select(k);};chips.appendChild(b);}
+D.forEach(function(d){mk(d.k,d.n.replace(' (Tokio/Kioto)','')+(d.hot?' ★':''),d.hot?'jp':'');});mk('all','Wszystkie cele');
+function select(k){
+ [].forEach.call(chips.children,function(b){b.classList.toggle('on',b.dataset.k===k);});
+ layer.clearLayers();
+ if(k==='all'){map.fitBounds([[15,-125],[56,142]],{padding:[10,10]});
+  info.innerHTML='<h4>Wszystkie cele</h4><p style="margin:0">10 kierunków. Kliknij pinezkę lub przycisk, aby zobaczyć trasy i czasy lotów. Różowa pinezka: Japonia – duże zainteresowanie.</p>';return;}
+ var d=D.filter(function(x){return x.k===k;})[0],pts=[];
+ ['SEA','EWR','PL'].forEach(function(hk,i){var h=HUBS[hk],dest=[d.ll[0],d.ll[1]];
+  if(dest[1]-h.ll[1]>180)dest[1]-=360; // e.g. Seattle → Tokio przez Pacyfik
+  var line=gc(h.ll,dest,64);pts=pts.concat(line);
+  L.polyline(line,{color:h.c,weight:3.5,opacity:.9,dashArray:hk==='PL'?null:null}).addTo(layer);
+  var mid=line[Math.round(line.length*(0.5+0.08*(i-1)))];
+  L.marker(mid,{icon:L.divIcon({className:'',html:'<span class="fl-label" style="border-color:'+h.c+';color:'+h.c+'">'+d.t[i]+'</span>',iconSize:null}),interactive:false,zIndexOffset:500}).addTo(layer);});
+ map.fitBounds(L.latLngBounds(pts),{padding:[30,30]});
+ info.innerHTML='<h4>'+d.n+(d.hot?' <span class="badge ok">duże zainteresowanie</span>':'')+'</h4><ul>'+
+  '<li><b style="color:#2563eb">Seattle (SEA)</b> → '+d.n+': '+d.t[0]+'</li><li><b style="color:#ea580c">Newark (EWR)</b> → '+d.n+': '+d.t[1]+'</li><li><b style="color:#dc2626">Polska</b> → '+d.n+': '+d.t[2]+'</li>'+
+  '<li>Termin: '+d.s+'</li></ul><a class="go" href="#'+d.id+'">Przejdź do opisu ↓</a>';
+ info.querySelector('.go').onclick=function(e){var el=document.getElementById(d.id);if(el){e.preventDefault();el.open=true;el.scrollIntoView({behavior:'smooth'});history.replaceState(null,'','#'+d.id);}};
+}
+select('jp');
+})();
+</script>
 <p class="note">Kolejność: najpierw Japonia – duże zainteresowanie – a dalej od najkrótszego lotu z Polski.</p>
 <h2 id="marzec-porownanie">Marzec – porównanie</h2>
 <div class="tablewrap"><table><thead><tr><th>Cel</th><th>Pogoda</th><th>Z USA</th><th>Z Polski</th></tr></thead><tbody><tr><td>Japonia (Tokio/Kioto) <span class="badge ok">duże zainteresowanie</span> <a href="#japonia-ceny">ceny</a></td><td>13 °C, noce 5</td><td>SEA 10,5 h, EWR 14 h</td><td>WAW 11–13 h (LOT)</td></tr><tr><td>Marrakesz</td><td>24 °C, noce 10</td><td>EWR 7,5 h, SEA 18 h</td><td>KRK 4,5 h</td></tr><tr><td>Madera</td><td>20 °C, morze 18</td><td>10–19 h, przesiadka</td><td>WAW 5 h*</td></tr><tr><td>Kanary</td><td>22 °C, morze 19</td><td>EWR 12 h, SEA 18 h</td><td>KRK 5,5 h</td></tr><tr><td>Chicago + Miami</td><td>9 °C / 26 °C</td><td>SEA 5,5 h, EWR 3 h</td><td>LOT WAW ok. 10 h*</td></tr><tr><td>Punta Cana</td><td>29 °C, morze 26</td><td>EWR 4 h, SEA 11 h</td><td>KTW czarter ok. 10 h*</td></tr><tr><td>Cancún</td><td>30 °C, morze 26</td><td>SEA 6 h*, EWR 4 h</td><td>WAW czarter ok. 11 h*</td></tr></tbody></table></div>
